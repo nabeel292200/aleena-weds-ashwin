@@ -887,32 +887,50 @@ function ai({ onBegin: a, onDone: e }) {
             (0, n.jsxs)('div', {
               className: 'aa-pocket-copy',
               children: [
-                (0, n.jsxs)('p', {
+                (0, n.jsx)('div', {
                   className: 'aa-cin',
-                  style: {
-                    ...$(1.1),
-                    fontFamily: j,
-                    fontWeight: 300,
-                    fontSize: w(15),
-                    color: u,
-                    margin: 0,
-                    lineHeight: 1.05,
-                    letterSpacing: '.04em',
-                  },
-                  children: [
-                    'A',
-                    (0, n.jsx)('span', {
-                      style: {
-                        fontStyle: 'italic',
-                        fontSize: '.5em',
-                        color: b,
-                        margin: '0 .28em',
-                        verticalAlign: '.32em',
-                      },
-                      children: '&',
-                    }),
-                    'A',
-                  ],
+                  style: { ...$(1.1), width: w(30), margin: '0 auto', lineHeight: 0 },
+                  children: (0, n.jsxs)('svg', {
+                    viewBox: '0 0 200 200',
+                    width: '100%',
+                    role: 'img',
+                    'aria-label': 'A and A monogram',
+                    fill: '#1f1710',
+                    stroke: '#1f1710',
+                    strokeWidth: 1.6,
+                    paintOrder: 'stroke',
+                    children: [
+                      (0, n.jsx)('path', {
+                        d: 'M 62 40 A 78 78 0 1 1 40 150',
+                        fill: 'none',
+                        stroke: '#1f1710',
+                        strokeWidth: 2.4,
+                        transform: 'rotate(20 100 100)',
+                      }),
+                      (0, n.jsx)('text', {
+                        x: 74, y: 112, textAnchor: 'middle', fontSize: 84,
+                        style: { fontFamily: k },
+                        children: 'A',
+                      }),
+                      (0, n.jsx)('text', {
+                        x: 128, y: 152, textAnchor: 'middle', fontSize: 84,
+                        style: { fontFamily: k },
+                        children: 'A',
+                      }),
+                      (0, n.jsx)('text', {
+                        x: 102, y: 128, textAnchor: 'middle', fontSize: 64, fontWeight: 700,
+                        style: { fontFamily: k },
+                        children: '&',
+                      }),
+                      (0, n.jsx)('path', {
+                        d: 'M 44 150 Q 56 132 76 124 M 52 140 l -6 -10 M 58 136 l -2 -11 M 64 132 l 2 -10 M 54 142 l 9 -2 M 60 138 l 9 -4 M 68 133 l 8 -5',
+                        fill: 'none',
+                        stroke: '#1f1710',
+                        strokeWidth: 4,
+                        strokeLinecap: 'round',
+                      }),
+                    ],
+                  }),
                 }),
                 (0, n.jsx)('div', {
                   className: 'aa-cin',
@@ -1869,86 +1887,154 @@ function af({ delay: a }) {
     ],
   })
 }
+const MEM_KEY = 'aleena-ashwin-moments-local'
+function shrinkPhoto(file) {
+  return new Promise((res, rej) => {
+    let fr = new FileReader()
+    fr.onerror = rej
+    fr.onload = () => {
+      let im = new Image()
+      im.onerror = rej
+      im.onload = () => {
+        let m = 720,
+          k = Math.min(1, m / Math.max(im.width, im.height)),
+          cv = document.createElement('canvas')
+        ;(cv.width = Math.round(im.width * k)), (cv.height = Math.round(im.height * k))
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height)
+        res(cv.toDataURL('image/jpeg', 0.8))
+      }
+      im.src = fr.result
+    }
+    fr.readAsDataURL(file)
+  })
+}
 function MemoryGrid() {
-  let [a, e] = (0, s.useState)([]),
-    [t, i] = (0, s.useState)(!1),
+  let [a, e] = (0, s.useState)(() => {
+      try {
+        return JSON.parse(localStorage.getItem(MEM_KEY) || '[]')
+      } catch {
+        return []
+      }
+    }),
     [r, o] = (0, s.useState)(''),
-    l = !!(CLOUDINARY_CLOUD && CLOUDINARY_PRESET),
-    c = (a) => `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/c_fill,w_300,h_400,q_auto,f_auto/v${a.version}/${a.public_id}${a.format ? '.' + a.format : ''}`
-  ;(0, s.useEffect)(() => {
-    if (!l) return
-    fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/list/${GALLERY_TAG}.json?t=${Date.now()}`)
-      .then((a) => (a.ok ? a.json() : { resources: [] }))
-      .then((a) => e((a.resources || []).slice().reverse().map(c)))
-      .catch(() => {})
-  }, [])
+    [pend, setPend] = (0, s.useState)([])
+  let save = (list) => {
+    try {
+      localStorage.setItem(MEM_KEY, JSON.stringify(list))
+      o('')
+    } catch {
+      o('Storage is full — remove a photo and try again.')
+      return false
+    }
+    return true
+  }
   let d = [...GALLERY_PHOTOS, ...a].slice(0, GALLERY_SLOTS),
-    h = Array.from({ length: GALLERY_SLOTS }, (a, e) => d[e] || null),
+    h = Array.from({ length: GALLERY_SLOTS }, (x, i) => d[i] || null),
     p = GALLERY_SLOTS - d.length
   async function f(t) {
-    let r = Array.from(t.target.files || []).slice(0, p)
-    if (((t.target.value = ''), !r.length)) return
-    ;(i(!0), o(''))
+    let files = Array.from(t.target.files || []).slice(0, p)
+    if (((t.target.value = ''), !files.length)) return
     try {
-      for (let t of r) {
-        let a = new FormData()
-        ;(a.append('file', t), a.append('upload_preset', CLOUDINARY_PRESET), a.append('tags', GALLERY_TAG))
-        let r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, { method: 'POST', body: a })
-        if (!r.ok) throw new Error('upload failed')
-        let i = await r.json()
-        e((a) => [...a, c(i)])
-      }
+      let added = []
+      for (let x of files) added.push(await shrinkPhoto(x))
+      setPend(added)
     } catch {
-      o('Upload failed — please try again.')
+      o('Could not read that photo — please try another.')
     }
-    i(!1)
+  }
+  function confirmAdd() {
+    let next = [...a, ...pend]
+    save(next) && e(next)
+    setPend([])
+  }
+  function del(i) {
+    let next = a.filter((x, j) => j !== i - GALLERY_PHOTOS.length)
+    e(next)
+    save(next)
   }
   return (0, n.jsxs)(n.Fragment, {
     children: [
-      l &&
-        (0, n.jsxs)('label', {
-          className: 'aa-pill aa-r',
-          style: { ...$(1.1), marginTop: w(3), cursor: p > 0 && !t ? 'pointer' : 'default', opacity: p > 0 ? 1 : 0.55 },
+      r && (0, n.jsx)(O, { size: 3.2, color: '#a14a4a', style: { marginTop: w(1) }, children: r }),
+      pend.length > 0 &&
+        (0, n.jsxs)('div', {
+          style: { width: '100%', marginTop: w(3), textAlign: 'center' },
           children: [
-            t ? 'Uploading…' : p > 0 ? 'Upload your photos' : 'Photo wall is full',
-            (0, n.jsx)('input', {
-              type: 'file',
-              accept: 'image/*',
-              multiple: !0,
-              disabled: t || p <= 0,
-              onChange: f,
-              style: { display: 'none' },
+            (0, n.jsx)('div', {
+              style: { display: 'flex', gap: w(1.6), justifyContent: 'center', flexWrap: 'wrap' },
+              children: pend.map((x, i) =>
+                (0, n.jsx)('img', {
+                  key: i,
+                  src: x,
+                  alt: '',
+                  style: { width: w(18), aspectRatio: '3 / 4', objectFit: 'cover', borderRadius: w(1.6), border: '1px solid rgba(160,124,69,.6)' },
+                }),
+              ),
+            }),
+            (0, n.jsxs)('div', {
+              style: { display: 'flex', gap: w(2), justifyContent: 'center', marginTop: w(2.4) },
+              children: [
+                (0, n.jsx)('button', { type: 'button', className: 'aa-pill', onClick: confirmAdd, children: 'Confirm & add' }),
+                (0, n.jsx)('button', { type: 'button', className: 'aa-pill', onClick: () => setPend([]), children: 'Cancel' }),
+              ],
             }),
           ],
         }),
-      r && (0, n.jsx)(O, { size: 3.2, color: '#a14a4a', style: { marginTop: w(1) }, children: r }),
       (0, n.jsx)('div', {
         style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: w(1.6), width: '100%', marginTop: w(3) },
-        children: h.map((a, e) =>
-          (0, n.jsx)(
-            'div',
+        children: h.map((x, i) => {
+          let isPlus = !x && i === d.length
+          let box = {
+            ...$(1.2 + 0.15 * i),
+            aspectRatio: '3 / 4',
+            borderRadius: w(1.6),
+            overflow: 'hidden',
+            border: isPlus ? '1.5px dashed rgba(160,124,69,.9)' : '1px solid rgba(160,124,69,.45)',
+            background: 'rgba(250,244,235,.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: b,
+            fontSize: w(isPlus ? 9 : 4),
+            position: 'relative',
+            cursor: isPlus ? 'pointer' : 'default',
+          }
+          return (0, n.jsxs)(
+            isPlus ? 'label' : 'div',
             {
               className: 'aa-r',
-              style: {
-                ...$(1.2 + 0.15 * e),
-                aspectRatio: '3 / 4',
-                borderRadius: w(1.6),
-                overflow: 'hidden',
-                border: '1px solid rgba(160,124,69,.45)',
-                background: 'rgba(250,244,235,.55)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: b,
-                fontSize: w(4),
-              },
-              children: a
-                ? (0, n.jsx)('img', { src: a, alt: '', loading: 'lazy', style: { width: '100%', height: '100%', objectFit: 'cover' } })
-                : '✦',
+              style: box,
+              'aria-label': isPlus ? 'Add photo' : void 0,
+              children: [
+                x
+                  ? (0, n.jsx)('img', { src: x, alt: '', style: { width: '100%', height: '100%', objectFit: 'cover' } })
+                  : isPlus
+                    ? '+'
+                    : '✦',
+                x && i >= GALLERY_PHOTOS.length &&
+                  (0, n.jsx)('button', {
+                    type: 'button',
+                    'aria-label': 'Remove photo',
+                    onClick: () => del(i),
+                    style: {
+                      position: 'absolute', top: 2, right: 2, width: 20, height: 20, lineHeight: '18px',
+                      borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,.55)', color: '#fff',
+                      fontSize: 13, cursor: 'pointer', padding: 0,
+                    },
+                    children: '×',
+                  }),
+                isPlus &&
+                  (0, n.jsx)('input', {
+                    type: 'file',
+                    accept: 'image/*',
+                    multiple: !0,
+                    onChange: f,
+                    style: { display: 'none' },
+                  }),
+              ],
             },
-            e,
-          ),
-        ),
+            i,
+          )
+        }),
       }),
     ],
   })
