@@ -3,7 +3,7 @@ import * as __m71645 from 'react'
 import * as __m86297 from './m86297.js'
 import * as __m59255 from './m59255.js'
 import * as __m69872 from './m69872.js'
-import { RSVP_WHATSAPP } from '../data.js'
+import { RSVP_WHATSAPP, GALLERY_PHOTOS, GALLERY_SLOTS, CLOUDINARY_CLOUD, CLOUDINARY_PRESET, GALLERY_TAG } from '../data.js'
 import Credit from '../Credit.jsx'
 ;('use strict')
 let e, t, i, r
@@ -13,7 +13,7 @@ var n = __m43476,
   l = __m59255,
   c = __m69872
 let d = '9c3fad15-3a8c-4eba-bb4e-ec65d5cf5306',
-  h = '/images/ayswarya-akhil',
+  h = '/images/aleena-ashwin',
   p = {
     envelope: `${h}/envelope.webp`,
     cross: `${h}/cross.webp`,
@@ -22,14 +22,14 @@ let d = '9c3fad15-3a8c-4eba-bb4e-ec65d5cf5306',
     church: `${h}/church.webp`,
     landscape: `${h}/landscape.webp`,
   },
-  f = '2026-11-28T12:15:00+05:30',
+  f = '2027-01-28T19:00:00+05:30',
   m = Date.parse(f),
   g = {
-    title: 'Engagement — Ayswarya & Akhil',
+    title: 'Engagement — Aleena & Ashwin',
     start: new Date(f),
-    end: new Date('2026-11-28T14:15:00+05:30'),
-    location: 'Holy Magi Forane Church, Muvattupuzha, Kerala',
-    details: 'The engagement of Ayswarya Alex & Akhil Roy. Reception to follow.',
+    end: new Date('2027-01-28T21:00:00+05:30'),
+    location: 'Christ the King Church, Vilakkannur, Kerala',
+    details: 'The engagement of Aleena & Ashwin. Reception at Augma Residency, Oduvallithattu.',
     uid: `${d}-main@zetron.tech`,
   },
   u = '#4a3a2e',
@@ -922,7 +922,7 @@ function ai({ onBegin: a, onDone: e }) {
                 (0, n.jsx)('p', {
                   className: 'aa-cin',
                   style: { ...$(1.55), ...d(2.9, 0.34, y) },
-                  children: '28 November 2026',
+                  children: '28 January 2027',
                 }),
                 (0, n.jsx)('div', {
                   className: 'aa-tap',
@@ -1243,7 +1243,7 @@ function as({ onReveal: a }) {
     role: 'button',
     tabIndex: 0,
     'aria-label': o
-      ? 'Saturday, 28 November 2026 at 12:15 PM'
+      ? 'Thursday, 28 January 2027 at 7:00 PM'
       : 'Scratch the gold to reveal the date — or press Enter',
     onKeyDown: (a) => {
       o || ('Enter' !== a.key && ' ' !== a.key) || (a.preventDefault(), m())
@@ -1253,7 +1253,7 @@ function as({ onReveal: a }) {
         className: `aa-dateblock${o ? ' on' : ''}`,
         'aria-hidden': !o,
         children: [
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: 'November' }),
+          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: 'January' }),
           (0, n.jsx)('p', {
             className: 'aa-foiltext',
             style: {
@@ -1265,9 +1265,9 @@ function as({ onReveal: a }) {
             },
             children: '28',
           }),
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: '2026' }),
+          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: '2027' }),
           (0, n.jsx)(G, { w: 11, gap: 1.8, animate: !1 }),
-          (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Saturday' }),
+          (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Thursday' }),
           (0, n.jsx)('p', {
             style: {
               fontFamily: j,
@@ -1278,7 +1278,7 @@ function as({ onReveal: a }) {
               color: u,
               margin: `${w(0.4)} 0 0`,
             },
-            children: '12:15 PM',
+            children: '7:00 PM',
           }),
         ],
       }),
@@ -1467,7 +1467,7 @@ function ad() {
       if (null === t) return void p('Please let us know if you can attend.')
       ;(p(''), c('sending'))
       try {
-        let msg = `Hello! This is ${a.trim()}. ${t ? `I will be attending (${r} ${1 === r ? 'guest' : 'guests'}).` : 'Sorry, I will not be able to attend.'} - Ayswarya & Akhil's engagement`
+        let msg = `Hello! This is ${a.trim()}. ${t ? `I will be attending (${r} ${1 === r ? 'guest' : 'guests'}).` : 'Sorry, I will not be able to attend.'} - Aleena & Ashwin's engagement`
         ;(window.open(`https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'), c('done'))
       } catch {
         ;(p('Network error — please check your connection and try again.'), c('idle'))
@@ -1869,6 +1869,90 @@ function af({ delay: a }) {
     ],
   })
 }
+function MemoryGrid() {
+  let [a, e] = (0, s.useState)([]),
+    [t, i] = (0, s.useState)(!1),
+    [r, o] = (0, s.useState)(''),
+    l = !!(CLOUDINARY_CLOUD && CLOUDINARY_PRESET),
+    c = (a) => `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/c_fill,w_300,h_400,q_auto,f_auto/v${a.version}/${a.public_id}${a.format ? '.' + a.format : ''}`
+  ;(0, s.useEffect)(() => {
+    if (!l) return
+    fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/list/${GALLERY_TAG}.json?t=${Date.now()}`)
+      .then((a) => (a.ok ? a.json() : { resources: [] }))
+      .then((a) => e((a.resources || []).slice().reverse().map(c)))
+      .catch(() => {})
+  }, [])
+  let d = [...GALLERY_PHOTOS, ...a].slice(0, GALLERY_SLOTS),
+    h = Array.from({ length: GALLERY_SLOTS }, (a, e) => d[e] || null),
+    p = GALLERY_SLOTS - d.length
+  async function f(t) {
+    let r = Array.from(t.target.files || []).slice(0, p)
+    if (((t.target.value = ''), !r.length)) return
+    ;(i(!0), o(''))
+    try {
+      for (let t of r) {
+        let a = new FormData()
+        ;(a.append('file', t), a.append('upload_preset', CLOUDINARY_PRESET), a.append('tags', GALLERY_TAG))
+        let r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, { method: 'POST', body: a })
+        if (!r.ok) throw new Error('upload failed')
+        let i = await r.json()
+        e((a) => [...a, c(i)])
+      }
+    } catch {
+      o('Upload failed — please try again.')
+    }
+    i(!1)
+  }
+  return (0, n.jsxs)(n.Fragment, {
+    children: [
+      l &&
+        (0, n.jsxs)('label', {
+          className: 'aa-pill aa-r',
+          style: { ...$(1.1), marginTop: w(3), cursor: p > 0 && !t ? 'pointer' : 'default', opacity: p > 0 ? 1 : 0.55 },
+          children: [
+            t ? 'Uploading…' : p > 0 ? 'Upload your photos' : 'Photo wall is full',
+            (0, n.jsx)('input', {
+              type: 'file',
+              accept: 'image/*',
+              multiple: !0,
+              disabled: t || p <= 0,
+              onChange: f,
+              style: { display: 'none' },
+            }),
+          ],
+        }),
+      r && (0, n.jsx)(O, { size: 3.2, color: '#a14a4a', style: { marginTop: w(1) }, children: r }),
+      (0, n.jsx)('div', {
+        style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: w(1.6), width: '100%', marginTop: w(3) },
+        children: h.map((a, e) =>
+          (0, n.jsx)(
+            'div',
+            {
+              className: 'aa-r',
+              style: {
+                ...$(1.2 + 0.15 * e),
+                aspectRatio: '3 / 4',
+                borderRadius: w(1.6),
+                overflow: 'hidden',
+                border: '1px solid rgba(160,124,69,.45)',
+                background: 'rgba(250,244,235,.55)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: b,
+                fontSize: w(4),
+              },
+              children: a
+                ? (0, n.jsx)('img', { src: a, alt: '', loading: 'lazy', style: { width: '100%', height: '100%', objectFit: 'cover' } })
+                : '✦',
+            },
+            e,
+          ),
+        ),
+      }),
+    ],
+  })
+}
 export const WEDDING_ID = d
 export default function () {
   let [a, e] = (0, s.useState)(!1),
@@ -1923,12 +2007,12 @@ export default function () {
     }, []),
     d = (0, s.useCallback)(() => e(!0), [])
   return (0, n.jsx)(o.default, {
-    src: '/audio/Thousand_years_instrument.mp3',
+    src: '/audio/kanmani-anbodu.mp3',
     children: (0, n.jsxs)('div', {
       className: 'aa-root',
       children: [
         (0, n.jsx)('style', { children: L }),
-        (0, n.jsx)(l.default, { slug: 'ayswarya-akhil' }),
+        (0, n.jsx)(l.default, { slug: 'aleena-ashwin' }),
         !a && (0, n.jsx)(ai, { onBegin: r, onDone: d }),
         (0, n.jsx)(_, {}),
         (0, n.jsxs)('main', {
@@ -1943,15 +2027,15 @@ export default function () {
                 top: 24,
                 bottom: 22.5,
                 children: [
-                  (0, n.jsx)(Y, { text: '“Where you go, I will go;', delay: 0.2 }),
-                  (0, n.jsx)(Y, { text: 'where you lodge, I will lodge.”', delay: 0.9 }),
+                  (0, n.jsx)(Y, { text: '“I have found the one', delay: 0.2 }),
+                  (0, n.jsx)(Y, { text: 'whom my soul loves.”', delay: 0.9 }),
                   (0, n.jsx)(B, {
                     size: 2.6,
                     track: 0.34,
                     color: x,
                     delay: 1.6,
                     style: { marginTop: w(1.4) },
-                    children: 'Ruth 1:16',
+                    children: 'Song of Solomon 3:4',
                   }),
                   (0, n.jsx)(G, { w: 18, delay: 1.9, gap: 3.4 }),
                   (0, n.jsx)(B, {
@@ -1961,9 +2045,9 @@ export default function () {
                     children: 'Together with their family',
                   }),
                   (0, n.jsx)('div', { style: { height: w(3) } }),
-                  (0, n.jsx)(H, { text: 'Ayswarya Alex', size: 7.2, delay: 2.5 }),
+                  (0, n.jsx)(H, { text: 'Aleena', size: 7.2, delay: 2.5 }),
                   (0, n.jsx)(X, { size: 9, delay: 3.2, style: { margin: `${w(0.2)} 0` }, children: 'and' }),
-                  (0, n.jsx)(H, { text: 'Akhil Roy', size: 7.2, delay: 3.6 }),
+                  (0, n.jsx)(H, { text: 'Ashwin', size: 7.2, delay: 3.6 }),
                   (0, n.jsx)('div', { style: { height: w(3.4) } }),
                   (0, n.jsxs)(B, {
                     size: 2.6,
@@ -2014,7 +2098,7 @@ export default function () {
                               style: { ...$(0.5), marginTop: w(2.6) },
                               children: (0, n.jsx)(c.AddToCalendar, {
                                 event: g,
-                                fileName: 'ayswarya-akhil-engagement',
+                                fileName: 'aleena-ashwin-engagement',
                                 accent: x,
                                 color: x,
                                 bg: 'rgba(250,244,235,.7)',
@@ -2057,18 +2141,18 @@ export default function () {
                       children: (0, n.jsx)(V, { size: w(8) }),
                     }),
                   }),
-                  (0, n.jsx)(H, { text: 'Holy Magi', size: 6.6, delay: 0.9, step: 0.05 }),
-                  (0, n.jsx)(H, { text: 'Forane Church', size: 6.6, delay: 1.3, step: 0.05 }),
+                  (0, n.jsx)(H, { text: 'Christ the King', size: 6.6, delay: 0.9, step: 0.05 }),
+                  (0, n.jsx)(H, { text: 'Church', size: 6.6, delay: 1.3, step: 0.05 }),
                   (0, n.jsx)(B, {
                     size: 3,
                     track: 0.46,
                     color: x,
                     delay: 2,
                     style: { marginTop: w(1.4) },
-                    children: 'Muvattupuzha',
+                    children: 'Vilakkannur',
                   }),
                   (0, n.jsxs)('a', {
-                    href: 'https://maps.app.goo.gl/W3qsSYBG8iU2F17r7',
+                    href: 'https://www.google.com/maps/search/?api=1&query=Christ+the+King+Church+Vilakkannur',
                     target: '_blank',
                     rel: 'noopener noreferrer',
                     className: 'aa-pill aa-r',
@@ -2080,6 +2164,14 @@ export default function () {
                     delay: 3,
                     style: { marginTop: w(4.6) },
                     children: 'Reception to follow',
+                  }),
+                  (0, n.jsx)(B, {
+                    size: 2.6,
+                    track: 0.3,
+                    color: x,
+                    delay: 3.4,
+                    style: { marginTop: w(0.6) },
+                    children: 'Augma Residency, Oduvallithattu',
                   }),
                 ],
               }),
@@ -2097,8 +2189,8 @@ export default function () {
                   (0, n.jsx)(X, { size: 8.8, delay: 0.5, children: 'Blessings and Love' }),
                   (0, n.jsx)(G, { w: 16, delay: 1.6, gap: 2.8 }),
                   [
-                    ['Bride’s Parents', 'Alex P James & Laly Paul', 'Parakattel House, Muvattupuzha', 1.9],
-                    ['Groom’s Parents', 'Roy Thomas & Kavitha Pious', 'Kavitha, Kollam', 3.9],
+                    ['Bride’s Parents', 'Benny Mathew & Suja Benny', 'Puranganal House, Vilakkannur', 1.9],
+                    ['Groom’s Parents', 'Joseph C C & Sini Joseph', 'Chukkananil House, Chempanthotty', 3.9],
                   ].map(([a, e, t, i], r) =>
                     (0, n.jsxs)(
                       'div',
@@ -2132,7 +2224,7 @@ export default function () {
                     delay: 6.2,
                     children: 'Sharing the Happiness',
                   }),
-                  ['Arya Alex, Don George Alex,', 'Arsha Roy and John Christo Geevarghese'].map((a, e) =>
+                  ['Aloshy Mathew, Alona Mathew', 'and Delbin Joseph'].map((a, e) =>
                     (0, n.jsx)(
                       H,
                       {
@@ -2147,6 +2239,24 @@ export default function () {
                       a,
                     ),
                   ),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-memories',
+              art: p.floral,
+              flip: 'y',
+              label: 'Moments',
+              children: (0, n.jsxs)(J, {
+                top: 14,
+                bottom: 14,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Our' }),
+                  (0, n.jsx)(X, { size: 8.8, delay: 0.4, children: 'Moments' }),
+                  (0, n.jsx)(G, { w: 14, delay: 1, gap: 2 }),
+                  (0, n.jsx)(O, { size: 3.6, delay: 1.2, children: 'Memories we cherish together' }),
+                  (0, n.jsx)(MemoryGrid, {}),
                 ],
               }),
             }),
@@ -2198,15 +2308,15 @@ export default function () {
                     children: 'Wedding will be solemnized at',
                   }),
                   (0, n.jsx)('div', { style: { height: w(2.2) } }),
-                  (0, n.jsx)(H, { text: 'Infant Jesus', size: 6.4, delay: 0.4, step: 0.05 }),
-                  (0, n.jsx)(H, { text: 'Cathedral', size: 6.4, delay: 0.9, step: 0.05 }),
+                  (0, n.jsx)(H, { text: 'St George', size: 6.4, delay: 0.4, step: 0.05 }),
+                  (0, n.jsx)(H, { text: 'Forane Church', size: 6.4, delay: 0.9, step: 0.05 }),
                   (0, n.jsx)(B, {
                     size: 2.9,
                     track: 0.42,
                     color: x,
                     delay: 1.4,
                     style: { marginTop: w(1.4) },
-                    children: 'Thangassery, Kollam',
+                    children: 'Chempanthotty',
                   }),
                   (0, n.jsxs)(O, {
                     size: 4.8,
@@ -2214,12 +2324,12 @@ export default function () {
                     color: u,
                     style: { marginTop: w(1.8) },
                     children: [
-                      'on December 28',
+                      'on February 1',
                       (0, n.jsx)('span', {
                         style: { fontSize: '.62em', verticalAlign: '.5em' },
-                        children: 'th',
+                        children: 'st',
                       }),
-                      ', 2026',
+                      ', 2027',
                     ],
                   }),
                   (0, n.jsx)(ah, { delay: 2.1 }),
@@ -2251,14 +2361,14 @@ export default function () {
                     ],
                   }),
                   (0, n.jsx)(G, { w: 14, delay: 1.9, gap: 3 }),
-                  (0, n.jsx)(X, { size: 10, delay: 2.2, children: 'Ayswarya & Akhil' }),
+                  (0, n.jsx)(X, { size: 10, delay: 2.2, children: 'Aleena & Ashwin' }),
                   (0, n.jsx)(B, {
                     size: 2.6,
                     track: 0.46,
                     color: x,
                     delay: 3,
                     style: { marginTop: w(1.2) },
-                    children: '28 · 11 · 2026',
+                    children: '28 · 01 · 2027',
                   }),
                 ],
               }),
