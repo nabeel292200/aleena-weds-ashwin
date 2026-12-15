@@ -1,0 +1,31 @@
+.seal{
+  --size:120px;
+  position:relative;width:var(--size);height:var(--size);padding:0;border:0;border-radius:50%;
+  cursor:pointer;background:none;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 6px 8px rgba(80,55,20,.35)) drop-shadow(0 1px 1px rgba(80,55,20,.4));
+  transition:transform .25s ease, filter .25s ease;
+}
+.seal:hover{transform:translateY(-2px) scale(1.03)}
+.seal:active{transform:scale(.97)}
+/* outer wavy wax edge */
+.seal__rim{
+  position:absolute;inset:0;border-radius:50% 48% 52% 49% / 49% 52% 48% 51%;
+  background:
+    radial-gradient(circle at 32% 25%, #f3dfa0 0%, #dcbc72 38%, #c19a4c 72%, #a9803a 100%);
+  box-shadow:inset 0 2px 3px rgba(255,248,215,.8), inset 0 -4px 6px rgba(120,82,25,.45);
+}
+/* inner raised disc with ring */
+.seal__face{
+  position:absolute;inset:12%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%, #ecd392 0%, #d2ab5e 55%, #bd9340 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(150,108,40,.55),      /* engraved ring */
+    inset 0 0 0 3px rgba(255,240,190,.55),
+    inset 0 3px 6px rgba(255,248,215,.55),
+    inset 0 -3px 6px rgba(120,82,25,.35),
+    0 1px 2px rgba(255,245,200,.6);
+}
+.seal__icon{
+  width:46%;height:46%;color:#b48a3e;
+  filter:drop-shadow(0 1px 0 rgba(255,244,200,.85)) drop-shadow(0 -1px 0 rgba(110,75,20,.5));
+}
