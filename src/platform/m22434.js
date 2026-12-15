@@ -3,7 +3,7 @@ import * as __m71645 from 'react'
 import * as __m86297 from './m86297.js'
 import * as __m59255 from './m59255.js'
 import * as __m69872 from './m69872.js'
-import { RSVP_WHATSAPP, GALLERY_PHOTOS, GALLERY_SLOTS, CLOUDINARY_CLOUD, CLOUDINARY_PRESET, GALLERY_TAG } from '../data.js'
+import { RSVP_WHATSAPP, GALLERY_PHOTOS, GALLERY_SLOTS, CLOUDINARY_CLOUD, CLOUDINARY_PRESET, GALLERY_TAG, FEATURED_WISHES } from '../data.js'
 import Credit from '../Credit.jsx'
 ;('use strict')
 let e, t, i, r
@@ -798,24 +798,19 @@ function at() {
         ['#6f4f1e', 0, 0],
       ].map(([a, e, t], i) =>
         (0, n.jsxs)(
-          'g',
+          'text',
           {
-            transform: `translate(${e} ${t})`,
-            fill: 'none',
-            stroke: a,
-            strokeOpacity: i ? 0.8 : 0.7,
-            strokeWidth: '1.3',
-            strokeLinecap: 'round',
+            x: 50 + e,
+            y: 59 + t,
+            textAnchor: 'middle',
+            fontSize: 30,
+            fill: a,
+            fillOpacity: i ? 0.85 : 0.7,
+            style: { fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", fontWeight: 700 },
             children: [
-              (0, n.jsx)('path', { d: 'M50 73C48.8 62 51.2 47 50 31' }),
-              (0, n.jsx)('path', {
-                d: 'M49.6 63c-4-1-6.8-3.8-7.6-7.4 3.6.2 6.6 2.8 7.6 7.4ZM50.4 56.6c4-1 6.8-3.8 7.6-7.4-3.6.2-6.6 2.8-7.6 7.4ZM49.6 49.4c-3.6-1-6-3.6-6.8-6.8 3.2.2 6 2.6 6.8 6.8ZM50.4 42.8c3.4-1 5.6-3.4 6.2-6.2-3 .2-5.4 2.4-6.2 6.2Z',
-                fill: a,
-                fillOpacity: i ? 0.55 : 0.45,
-              }),
-              (0, n.jsx)('circle', { cx: '50', cy: '28.6', r: '2.3', fill: a, fillOpacity: i ? 0.6 : 0.5 }),
-              (0, n.jsx)('circle', { cx: '45.4', cy: '32.6', r: '1.4', fill: a, fillOpacity: i ? 0.6 : 0.5 }),
-              (0, n.jsx)('circle', { cx: '54.6', cy: '34.4', r: '1.4', fill: a, fillOpacity: i ? 0.6 : 0.5 }),
+              'A',
+              (0, n.jsx)('tspan', { fontSize: 17, dx: 1, dy: -2, children: '&' }),
+              (0, n.jsx)('tspan', { dx: 1, dy: 2, children: 'A' }),
             ],
           },
           i,
@@ -890,45 +885,12 @@ function ai({ onBegin: a, onDone: e }) {
                 (0, n.jsx)('div', {
                   className: 'aa-cin',
                   style: { ...$(1.1), width: w(30), margin: '0 auto', lineHeight: 0 },
-                  children: (0, n.jsxs)('svg', {
-                    viewBox: '0 0 200 200',
-                    width: '100%',
-                    role: 'img',
-                    'aria-label': 'A and A monogram',
-                    fill: '#1f1710',
-                    stroke: '#1f1710',
-                    strokeWidth: 1.6,
-                    paintOrder: 'stroke',
+                  children: (0, n.jsxs)('div', {
+                    style: { fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", fontWeight: 600, fontSize: w(11), color: '#3a2a1c', lineHeight: 1, display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: w(2) },
                     children: [
-                      (0, n.jsx)('path', {
-                        d: 'M 62 40 A 78 78 0 1 1 40 150',
-                        fill: 'none',
-                        stroke: '#1f1710',
-                        strokeWidth: 2.4,
-                        transform: 'rotate(20 100 100)',
-                      }),
-                      (0, n.jsx)('text', {
-                        x: 74, y: 112, textAnchor: 'middle', fontSize: 84,
-                        style: { fontFamily: k },
-                        children: 'A',
-                      }),
-                      (0, n.jsx)('text', {
-                        x: 128, y: 152, textAnchor: 'middle', fontSize: 84,
-                        style: { fontFamily: k },
-                        children: 'A',
-                      }),
-                      (0, n.jsx)('text', {
-                        x: 102, y: 128, textAnchor: 'middle', fontSize: 64, fontWeight: 700,
-                        style: { fontFamily: k },
-                        children: '&',
-                      }),
-                      (0, n.jsx)('path', {
-                        d: 'M 44 150 Q 56 132 76 124 M 52 140 l -6 -10 M 58 136 l -2 -11 M 64 132 l 2 -10 M 54 142 l 9 -2 M 60 138 l 9 -4 M 68 133 l 8 -5',
-                        fill: 'none',
-                        stroke: '#1f1710',
-                        strokeWidth: 4,
-                        strokeLinecap: 'round',
-                      }),
+                      (0, n.jsx)('span', { children: 'A' }),
+                      (0, n.jsx)('span', { style: { fontSize: '0.55em', color: '#b08d57' }, children: '&' }),
+                      (0, n.jsx)('span', { children: 'A' }),
                     ],
                   }),
                 }),
@@ -1908,6 +1870,130 @@ function shrinkPhoto(file) {
     fr.readAsDataURL(file)
   })
 }
+const WISH_KEY = 'aleena-ashwin-wishes-local'
+function Wishes() {
+  let [list, setList] = (0, s.useState)(() => {
+      try {
+        let v = JSON.parse(localStorage.getItem(WISH_KEY) || '[]')
+        return Array.isArray(v) ? v : []
+      } catch {
+        return []
+      }
+    }),
+    [name, setName] = (0, s.useState)(''),
+    [msg, setMsg] = (0, s.useState)(''),
+    [err, setErr] = (0, s.useState)('')
+  function submit(ev) {
+    ev.preventDefault()
+    let nm = name.trim(),
+      m = msg.trim()
+    if (!nm) return void setErr('Please enter your name.')
+    if (!m) return void setErr('Please write your wishes.')
+    let next = [{ id: Date.now(), name: nm, msg: m }, ...list].slice(0, 100)
+    try {
+      localStorage.setItem(WISH_KEY, JSON.stringify(next))
+    } catch {}
+    setList(next)
+    setMsg('')
+    setErr('')
+    try {
+      window.open(
+        `https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(`Wishes for Aleena & Ashwin from ${nm}: ${m}`)}`,
+        '_blank',
+        'noopener',
+      )
+    } catch {}
+  }
+  let top = [...list, ...FEATURED_WISHES.map((x, i) => ({ ...x, id: 'f' + i }))].slice(0, 5)
+  return (0, n.jsxs)('div', {
+    style: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+    children: [
+      (0, n.jsxs)('form', {
+        onSubmit: submit,
+        noValidate: !0,
+        className: 'aa-r',
+        style: { ...$(1.6), width: w(66), marginTop: w(4), display: 'flex', flexDirection: 'column', alignItems: 'center' },
+        children: [
+          (0, n.jsx)('input', {
+            className: 'aa-input',
+            value: name,
+            maxLength: 60,
+            placeholder: 'Your name',
+            'aria-label': 'Your name',
+            onChange: (a) => (setName(a.target.value), err && setErr('')),
+          }),
+          (0, n.jsx)('textarea', {
+            className: 'aa-input',
+            value: msg,
+            maxLength: 240,
+            rows: 3,
+            placeholder: 'Write your wishes…',
+            'aria-label': 'Your wishes',
+            style: { marginTop: w(3), resize: 'none', border: '1px solid rgba(160,124,69,.7)', borderRadius: w(2), padding: w(2.4) },
+            onChange: (a) => (setMsg(a.target.value), err && setErr('')),
+          }),
+          err &&
+            (0, n.jsx)('p', {
+              role: 'alert',
+              style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.4), color: '#9a4a3e', margin: `${w(2)} 0 0` },
+              children: err,
+            }),
+          (0, n.jsx)('button', {
+            type: 'submit',
+            className: 'aa-pill',
+            style: { marginTop: w(3.4), fontSize: w(2.55), letterSpacing: '.26em' },
+            children: 'Send wishes',
+          }),
+        ],
+      }),
+      top.length > 0 &&
+        (0, n.jsx)('div', {
+          style: { width: w(70), marginTop: w(5), display: 'flex', flexDirection: 'column', gap: w(2.6) },
+          children: top.map((x) =>
+            (0, n.jsxs)(
+              'div',
+              {
+                className: 'aa-grow',
+                style: {
+                  padding: `${w(3)} ${w(4)}`,
+                  border: '1px solid rgba(160,124,69,.45)',
+                  borderRadius: w(2.4),
+                  background: 'rgba(250,244,235,.6)',
+                  textAlign: 'center',
+                },
+                children: [
+                  typeof x.id === 'number' &&
+                    (0, n.jsx)('button', {
+                      type: 'button',
+                      'aria-label': 'Remove this wish',
+                      onClick: () => {
+                        let nx = list.filter((y) => y.id !== x.id)
+                        try {
+                          localStorage.setItem(WISH_KEY, JSON.stringify(nx))
+                        } catch {}
+                        setList(nx)
+                      },
+                      style: { float: 'right', background: 'none', border: 0, color: x, fontSize: w(4.4), lineHeight: 1, cursor: 'pointer', padding: 0 },
+                      children: '×',
+                    }),
+                  (0, n.jsx)('p', {
+                    style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.7), color: u, margin: 0, lineHeight: 1.45, wordBreak: 'break-word' },
+                    children: '“' + x.msg + '”',
+                  }),
+                  (0, n.jsx)('p', {
+                    className: 'aa-lbl',
+                    style: { margin: `${w(1.8)} 0 0`, fontSize: w(2.2) },
+                    children: '— ' + x.name,
+                  }),
+                ],
+              },
+              x.id,
+            ),
+          ),
+        }),
+    ],
+  })
+}
 function MemoryGrid() {
   let [a, e] = (0, s.useState)(() => {
       try {
@@ -2131,9 +2217,9 @@ export default function () {
                     children: 'Together with their family',
                   }),
                   (0, n.jsx)('div', { style: { height: w(3) } }),
-                  (0, n.jsx)(H, { text: 'Aleena', size: 7.2, delay: 2.5 }),
+                  (0, n.jsx)(H, { text: 'Aleena Mathew', size: 5.4, delay: 2.5 }),
                   (0, n.jsx)(X, { size: 9, delay: 3.2, style: { margin: `${w(0.2)} 0` }, children: 'and' }),
-                  (0, n.jsx)(H, { text: 'Ashwin', size: 7.2, delay: 3.6 }),
+                  (0, n.jsx)(H, { text: 'Ashwin Joseph', size: 5.4, delay: 3.6 }),
                   (0, n.jsx)('div', { style: { height: w(3.4) } }),
                   (0, n.jsxs)(B, {
                     size: 2.6,
@@ -2259,6 +2345,14 @@ export default function () {
                     style: { marginTop: w(0.6) },
                     children: 'Augma Residency, Oduvallithattu',
                   }),
+                  (0, n.jsxs)('a', {
+                    href: 'https://share.google/7vWkwzesv8PeZkvQz',
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    className: 'aa-pill aa-r',
+                    style: { ...$(3.6), marginTop: w(3.4) },
+                    children: [(0, n.jsx)(V, { size: w(3.6) }), 'View on map'],
+                  }),
                 ],
               }),
             }),
@@ -2343,6 +2437,24 @@ export default function () {
                   (0, n.jsx)(G, { w: 14, delay: 1, gap: 2 }),
                   (0, n.jsx)(O, { size: 3.6, delay: 1.2, children: 'Memories we cherish together' }),
                   (0, n.jsx)(MemoryGrid, {}),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-wishes',
+              art: p.floral,
+              flip: 'x',
+              label: 'Wishes',
+              children: (0, n.jsxs)(J, {
+                top: 14,
+                bottom: 14,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Your' }),
+                  (0, n.jsx)(X, { size: 8.8, delay: 0.4, children: 'Wishes' }),
+                  (0, n.jsx)(G, { w: 14, delay: 1, gap: 2 }),
+                  (0, n.jsx)(O, { size: 3.6, delay: 1.2, children: 'Leave a blessing for the couple' }),
+                  (0, n.jsx)(Wishes, {}),
                 ],
               }),
             }),

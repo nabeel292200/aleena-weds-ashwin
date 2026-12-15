@@ -13,3 +13,7 @@ export const GALLERY_SLOTS = 8
 export const CLOUDINARY_CLOUD = import.meta.env.VITE_CLOUDINARY_CLOUD || ''
 export const CLOUDINARY_PRESET = import.meta.env.VITE_CLOUDINARY_PRESET || ''
 export const GALLERY_TAG = 'aleena-ashwin-moments'
+
+// Wishes shown to EVERY visitor (newest first, max 5 shown in total). Paste wishes you received on WhatsApp here:
+// { name: 'Name', msg: 'Their wish' }
+export const FEATURED_WISHES = []
