@@ -1877,32 +1877,41 @@ function shrinkPhoto(file) {
     fr.readAsDataURL(file)
   })
 }
-const WISH_KEY = 'aleena-ashwin-wishes-local'
 function Wishes() {
-  let [list, setList] = (0, s.useState)(() => {
-      try {
-        let v = JSON.parse(localStorage.getItem(WISH_KEY) || '[]')
-        return Array.isArray(v) ? v : []
-      } catch {
-        return []
-      }
-    }),
+  let [list, setList] = (0, s.useState)([]),
     [name, setName] = (0, s.useState)(''),
     [msg, setMsg] = (0, s.useState)(''),
-    [err, setErr] = (0, s.useState)('')
-  function submit(ev) {
+    [err, setErr] = (0, s.useState)(''),
+    [busy, setBusy] = (0, s.useState)(!1)
+  // Load everyone's wishes, and refresh while the page is open so new ones appear.
+  ;(0, s.useEffect)(() => {
+    let alive = !0
+    function load() {
+      if (document.hidden) return
+      fetch('/api/wishes')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => alive && d && Array.isArray(d.wishes) && setList(d.wishes))
+        .catch(() => {})
+    }
+    load()
+    let timer = setInterval(load, 30000)
+    document.addEventListener('visibilitychange', load)
+    return () => {
+      alive = !1
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', load)
+    }
+  }, [])
+  async function submit(ev) {
     ev.preventDefault()
+    if (busy) return
     let nm = name.trim(),
       m = msg.trim()
     if (!nm) return void setErr('Please enter your name.')
     if (!m) return void setErr('Please write your wishes.')
-    let next = [{ id: Date.now(), name: nm, msg: m }, ...list].slice(0, 100)
-    try {
-      localStorage.setItem(WISH_KEY, JSON.stringify(next))
-    } catch {}
-    setList(next)
-    setMsg('')
+    setBusy(!0)
     setErr('')
+    // Opened before any await, otherwise the browser blocks it as a popup.
     try {
       window.open(
         `https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(`Wishes for Aleena & Ashwin from ${nm}: ${m}`)}`,
@@ -1910,6 +1919,20 @@ function Wishes() {
         'noopener',
       )
     } catch {}
+    try {
+      let r = await fetch('/api/wishes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: nm, msg: m }),
+        }),
+        d = await r.json()
+      if (!r.ok) throw new Error()
+      setList(d.wishes)
+      setMsg('')
+    } catch {
+      setErr('Could not post your wish. Please try again.')
+    }
+    setBusy(!1)
   }
   let top = [...list, ...FEATURED_WISHES.map((x, i) => ({ ...x, id: 'f' + i }))].slice(0, 5)
   return (0, n.jsxs)('div', {
@@ -1949,7 +1972,8 @@ function Wishes() {
             type: 'submit',
             className: 'aa-pill',
             style: { marginTop: w(3.4), fontSize: w(2.55), letterSpacing: '.26em' },
-            children: 'Send wishes',
+            disabled: busy,
+            children: busy ? 'Sending…' : 'Send wishes',
           }),
         ],
       }),
@@ -1969,20 +1993,6 @@ function Wishes() {
                   textAlign: 'center',
                 },
                 children: [
-                  typeof x.id === 'number' &&
-                    (0, n.jsx)('button', {
-                      type: 'button',
-                      'aria-label': 'Remove this wish',
-                      onClick: () => {
-                        let nx = list.filter((y) => y.id !== x.id)
-                        try {
-                          localStorage.setItem(WISH_KEY, JSON.stringify(nx))
-                        } catch {}
-                        setList(nx)
-                      },
-                      style: { float: 'right', background: 'none', border: 0, color: x, fontSize: w(4.4), lineHeight: 1, cursor: 'pointer', padding: 0 },
-                      children: '×',
-                    }),
                   (0, n.jsx)('p', {
                     style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.7), color: u, margin: 0, lineHeight: 1.45, wordBreak: 'break-word' },
                     children: '“' + x.msg + '”',
