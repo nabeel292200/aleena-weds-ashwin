@@ -16,4 +16,8 @@ export const GALLERY_TAG = 'aleena-ashwin-moments'
 
 // Guest wishes are shared through api/wishes.js. These optional fixed ones fill any of the 5 places left over:
 // { name: 'Name', msg: 'Their wish' }
-export const FEATURED_WISHES = []
+export const FEATURED_WISHES = [
+  { name: 'Aloshy', msg: 'Best wishes' },
+  { name: 'Ansuuiiu', msg: 'Aww 🥹🥹 ... Waiting for that day😘😘😘' },
+  { name: 'Ansuuuu', msg: 'Aww 🥹🥹 waiting for your big day😘❤️' },
+]
