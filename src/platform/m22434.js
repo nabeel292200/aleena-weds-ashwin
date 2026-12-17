@@ -1919,7 +1919,6 @@ function Wishes() {
     } catch {}
     setBusy(!1)
   }
-  let top = [...list, ...FEATURED_WISHES.map((x, i) => ({ ...x, id: 'f' + i }))].slice(0, 5)
   return (0, n.jsxs)('div', {
     style: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' },
     children: [
@@ -1962,37 +1961,6 @@ function Wishes() {
           }),
         ],
       }),
-      top.length > 0 &&
-        (0, n.jsx)('div', {
-          style: { width: w(70), marginTop: w(5), display: 'flex', flexDirection: 'column', gap: w(2.6) },
-          children: top.map((x) =>
-            (0, n.jsxs)(
-              'div',
-              {
-                className: 'aa-grow',
-                style: {
-                  padding: `${w(3)} ${w(4)}`,
-                  border: '1px solid rgba(160,124,69,.45)',
-                  borderRadius: w(2.4),
-                  background: 'rgba(250,244,235,.6)',
-                  textAlign: 'center',
-                },
-                children: [
-                  (0, n.jsx)('p', {
-                    style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.7), color: u, margin: 0, lineHeight: 1.45, wordBreak: 'break-word' },
-                    children: '“' + x.msg + '”',
-                  }),
-                  (0, n.jsx)('p', {
-                    className: 'aa-lbl',
-                    style: { margin: `${w(1.8)} 0 0`, fontSize: w(2.2) },
-                    children: '— ' + x.name,
-                  }),
-                ],
-              },
-              x.id,
-            ),
-          ),
-        }),
     ],
   })
 }
