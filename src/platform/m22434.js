@@ -1883,7 +1883,7 @@ function Wishes() {
   let [list, setList] = (0, s.useState)(() => {
       try {
         let a = JSON.parse(localStorage.getItem(WISH_KEY) || '[]')
-        return Array.isArray(a) ? a : []
+        return Array.isArray(a) ? a.slice(0, 5) : []
       } catch {
         return []
       }
@@ -1901,12 +1901,14 @@ function Wishes() {
     if (!m) return void setErr('Please write your wishes.')
     setBusy(!0)
     setErr('')
-    // Show it on the page and remember it in this browser.
-    let next = [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: nm.slice(0, 60), msg: m.slice(0, 240) }, ...list].slice(0, 50)
-    setList(next)
-    try {
-      localStorage.setItem(WISH_KEY, JSON.stringify(next))
-    } catch {}
+    // Only the first 5 wishes are listed on the page (kept in this browser); later ones just go to WhatsApp.
+    if (list.length < 5) {
+      let next = [...list, { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: nm.slice(0, 60), msg: m.slice(0, 240) }]
+      setList(next)
+      try {
+        localStorage.setItem(WISH_KEY, JSON.stringify(next))
+      } catch {}
+    }
     setMsg('')
     try {
       window.open(
